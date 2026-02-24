@@ -358,7 +358,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -374,6 +376,17 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menentukan-tujuan-bisnis-determine-business-objectives">1. Menentukan Tujuan Bisnis (Determine Business Objectives)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menilai-situasi-dan-kondisi-assess-situation">2. Menilai Situasi dan Kondisi (Assess Situation)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menentukan-tujuan-data-mining-determine-data-mining-goals">3. Menentukan Tujuan Data Mining (Determine Data Mining Goals)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membuat-rencana-proyek-produce-project-plan">4. Membuat Rencana Proyek (Produce Project Plan)</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -385,6 +398,44 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="business-understanding">
 <h1>Business Understanding<a class="headerlink" href="#business-understanding" title="Link to this heading">#</a></h1>
+<p>Fase Pemahaman Bisnis (Business Understanding) adalah fase awal yang krusial dalam siklus proyek data mining. Fase ini berfokus pada pemahaman proyek dan kebutuhan dari perspektif bisnis, yang kemudian diterjemahkan menjadi definisi masalah data mining secara teknis beserta rencana penyelesaiannya.</p>
+<hr class="docutils" />
+<p>Berikut adalah catatan materi dari fase Pemahaman Bisnis:</p>
+<section id="menentukan-tujuan-bisnis-determine-business-objectives">
+<h2>1. Menentukan Tujuan Bisnis (Determine Business Objectives)<a class="headerlink" href="#menentukan-tujuan-bisnis-determine-business-objectives" title="Link to this heading">#</a></h2>
+<p>Tujuan utama pada langkah ini adalah memahami secara menyeluruh apa yang benar-benar ingin dicapai oleh pelanggan atau organisasi dari perspektif bisnis. Mengabaikan pemahaman ini dapat menyebabkan tenaga terbuang sia-sia karena memberikan jawaban yang benar untuk pertanyaan yang salah.</p>
+<ul class="simple">
+<li><p><strong>Latar Belakang (Background):</strong> Mendokumentasikan situasi bisnis organisasi saat proyek dimulai. Ini mencakup identifikasi area masalah, struktur organisasi, peran orang-orang kunci, sasaran kelompok, dan solusi yang sudah ada saat ini.</p></li>
+<li><p><strong>Tujuan Bisnis (Business Objectives):</strong> Mendeskripsikan sasaran utama bisnis (misalnya “mempertahankan pelanggan agar tidak pindah ke pesaing”) beserta pertanyaan bisnis turunan lainnya (misalnya “apakah penurunan biaya administrasi memengaruhi retensi pelanggan bernilai tinggi?”).</p></li>
+<li><p><strong>Kriteria Keberhasilan Bisnis (Business Success Criteria):</strong> Mendefinisikan tolak ukur keberhasilan proyek dari kacamata bisnis. Kriteria ini bisa bersifat spesifik dan dapat diukur secara objektif (seperti mengurangi tingkat churn hingga persentase tertentu), atau bersifat subjektif (seperti “memberikan wawasan yang berguna”).</p></li>
+</ul>
+</section>
+<section id="menilai-situasi-dan-kondisi-assess-situation">
+<h2>2. Menilai Situasi dan Kondisi (Assess Situation)<a class="headerlink" href="#menilai-situasi-dan-kondisi-assess-situation" title="Link to this heading">#</a></h2>
+<p>Langkah ini adalah proses pencarian fakta yang lebih mendetail mengenai semua sumber daya, kendala, asumsi, dan faktor eksternal maupun internal yang perlu dipertimbangkan untuk proyek.</p>
+<ul class="simple">
+<li><p><strong>Inventaris Sumber Daya:</strong> Mendata personel (ahli data, ahli bisnis), ketersediaan data, serta infrastruktur perangkat keras dan lunak.</p></li>
+<li><p><strong>Persyaratan, Asumsi, dan Kendala:</strong> Mencatat tenggat waktu, masalah keamanan/hukum, serta asumsi-asumsi yang diambil selama proyek.</p></li>
+<li><p><strong>Risiko dan Kontinjensi:</strong> Mengidentifikasi kemungkinan hambatan (seperti kualitas data yang buruk) dan menyiapkan rencana cadangan.</p></li>
+<li><p><strong>Analisis Biaya dan Manfaat:</strong> Menilai apakah potensi keuntungan finansial atau strategis sebanding dengan biaya investasi proyek.</p></li>
+</ul>
+</section>
+<section id="menentukan-tujuan-data-mining-determine-data-mining-goals">
+<h2>3. Menentukan Tujuan Data Mining (Determine Data Mining Goals)<a class="headerlink" href="#menentukan-tujuan-data-mining-determine-data-mining-goals" title="Link to this heading">#</a></h2>
+<p>Menerjemahkan tujuan bisnis ke dalam istilah teknis analisis data.</p>
+<ul class="simple">
+<li><p><strong>Tujuan Data Mining:</strong> Menentukan output teknis yang dibutuhkan (misalnya: membangun model klasifikasi untuk memprediksi risiko kredit atau melakukan klastering untuk segmentasi pasar).</p></li>
+<li><p><strong>Kriteria Keberhasilan Data Mining:</strong> Menentukan standar teknis performa model, seperti tingkat akurasi (accuracy), presisi (precision), atau tingkat kesalahan minimal yang dapat ditoleransi.</p></li>
+</ul>
+</section>
+<section id="membuat-rencana-proyek-produce-project-plan">
+<h2>4. Membuat Rencana Proyek (Produce Project Plan)<a class="headerlink" href="#membuat-rencana-proyek-produce-project-plan" title="Link to this heading">#</a></h2>
+<p>Menyusun strategi dan langkah-langkah kerja untuk mencapai tujuan yang telah ditetapkan.</p>
+<ul class="simple">
+<li><p><strong>Rencana Proyek:</strong> Menyusun jadwal kerja (roadmap), durasi tiap fase, ketergantungan antar tugas, dan titik evaluasi proyek.</p></li>
+<li><p><strong>Penilaian Awal Alat dan Teknik:</strong> Memilih algoritma, teknik pemodelan, serta perangkat lunak yang akan digunakan untuk eksekusi proyek.</p></li>
+</ul>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -441,6 +492,24 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menentukan-tujuan-bisnis-determine-business-objectives">1. Menentukan Tujuan Bisnis (Determine Business Objectives)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menilai-situasi-dan-kondisi-assess-situation">2. Menilai Situasi dan Kondisi (Assess Situation)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menentukan-tujuan-data-mining-determine-data-mining-goals">3. Menentukan Tujuan Data Mining (Determine Data Mining Goals)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membuat-rencana-proyek-produce-project-plan">4. Membuat Rencana Proyek (Produce Project Plan)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

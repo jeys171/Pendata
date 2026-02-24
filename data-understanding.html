@@ -358,7 +358,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -374,6 +376,23 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-initial-data-mengumpulkan-data-awal">1. Collect Initial Data (Mengumpulkan Data Awal)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-menggunakan-script-python">Implementasi Menggunakan Script Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-menggunakan-orange-data-mining">Implementasi Menggunakan Orange Data Mining</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describe-data-mendeskripsikan-data">2. Describe Data (Mendeskripsikan Data)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Implementasi menggunakan Script Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Implementasi menggunakan Orange Data Mining</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -385,6 +404,216 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="data-understanding">
 <h1>Data Understanding<a class="headerlink" href="#data-understanding" title="Link to this heading">#</a></h1>
+<p>Tahapan Memahami Data (Data Understanding) adalah fase kedua dalam proses penambangan data setelah business understanding. Tahapan ini bertujuan agar analis dapat mengenali data, mendeteksi masalah kualitas data, mendapatkan wawasan awal, dan menemukan sub-populasi menarik untuk membangun hipotesa terhadap informasi yang tersembunyi.</p>
+<hr class="docutils" />
+<p>Berikut adalah catatan materi dari fase Pemahaman Data:</p>
+<section id="collect-initial-data-mengumpulkan-data-awal">
+<h2>1. Collect Initial Data (Mengumpulkan Data Awal)<a class="headerlink" href="#collect-initial-data-mengumpulkan-data-awal" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Tugas:</strong> Tahap ini dimulai dengan mendaftar dan mengakuisisi data (atau akses ke data) yang dibutuhkan dalam proyek. Proses ini juga mencakup pemuatan (loading) data ke dalam tool atau perangkat lunak yang akan digunakan untuk memahami data. Jika data berasal dari berbagai sumber, proses integrasi atau penyatuan data awal mungkin diperlukan pada tahap ini.</p></li>
+<li><p><strong>Keluaran (Output):</strong> Laporan Pengumpulan Data Awal. Laporan ini berisi daftar dataset yang dihasilkan, lokasi data, metode pengumpulan yang digunakan, serta masalah apa saja yang dihadapi saat perolehan data beserta solusi penyelesaiannya. Dokumentasi ini akan sangat membantu jika di masa depan dilakukan replikasi pada proyek yang sama.</p></li>
+</ul>
+<section id="implementasi-menggunakan-script-python">
+<h3>Implementasi Menggunakan Script Python<a class="headerlink" href="#implementasi-menggunakan-script-python" title="Link to this heading">#</a></h3>
+<p>Pada tahap ini saya akan menggunakan dataset iris dalam format CSV yang saya dapatkan dari Kaggle. Dataset ini berisi informasi tentang berbagai jenis bunga iris, termasuk fitur-fitur seperti panjang dan lebar sepal serta petal, serta kelas atau jenis bunga iris tersebut.</p>
+<p>Sumber data: <a class="reference external" href="https://www.kaggle.com/datasets/arshid/iris-flower-dataset">https://www.kaggle.com/datasets/arshid/iris-flower-dataset</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mengambil data dari file CSV.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;dataset/IRIS.csv&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   sepal_length  sepal_width  petal_length  petal_width      species
+0           5.1          3.5           1.4          0.2  Iris-setosa
+1           4.9          3.0           1.4          0.2  Iris-setosa
+2           4.7          3.2           1.3          0.2  Iris-setosa
+3           4.6          3.1           1.5          0.2  Iris-setosa
+4           5.0          3.6           1.4          0.2  Iris-setosa
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mengambil data dari database PostgreSQL.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_engine</span>
+
+<span class="n">engine</span> <span class="o">=</span> <span class="n">create_engine</span><span class="p">(</span><span class="s1">&#39;postgresql://postgres:#Fiesta06@localhost:5432/iris_flower&#39;</span><span class="p">)</span>
+<span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;SELECT sepal_length, sepal_width, petal_length, petal_width, species FROM iris_data;&quot;</span>
+
+<span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">engine</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df2</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   sepal_length  sepal_width  petal_length  petal_width      species
+0           5.1          3.5           1.4          0.2  Iris-setosa
+1           4.9          3.0           1.4          0.2  Iris-setosa
+2           4.7          3.2           1.3          0.2  Iris-setosa
+3           4.6          3.1           1.5          0.2  Iris-setosa
+4           5.0          3.6           1.4          0.2  Iris-setosa
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="implementasi-menggunakan-orange-data-mining">
+<h3>Implementasi Menggunakan Orange Data Mining<a class="headerlink" href="#implementasi-menggunakan-orange-data-mining" title="Link to this heading">#</a></h3>
+<p>Pada implementasi menggunakan Orange Data Mining, saya akan menggunakan CSV File Import untuk mengimpor data dari file CSV ke dalam Orange. Selain itu, saya juga akan menggunakan widget SQL Table untuk mengimpor data dari PostgreSQL ke dalam Orange. Setelah data berhasil diimpor, saya akan menggunakan widget Select Columns untuk memilih kolom-kolom yang relevan dari data yang telah diimpor, memungkinkan kita untuk fokus pada atribut-atribut yang penting untuk analisis selanjutnya. Terakhir, saya akan menggunakan widget Data Table untuk menampilkan data yang telah diimpor, memungkinkan kita untuk melihat struktur dan isi data secara langsung.</p>
+<hr class="docutils" />
+<p><strong>Gambar berikut menunjukkan implementasi menggunakan Orange Data Mining:</strong></p>
+<p><img alt="image-3.png" src="attachment:image-3.png" /></p>
+<p><em>Gambar 1: Mengimpor data menggunakan widget CSV File Impor.</em></p>
+<p><img alt="image.png" src="attachment:image.png" /></p>
+<p><em>Gambar 2: Mengimpor data menggunakan widget SQL Table.</em></p>
+<p><img alt="image-4.png" src="attachment:image-4.png" /></p>
+<p><em>Gambar 3: Tampilan struktur dan isi data pada widget Data Table.</em></p>
+<p>Berdasarkan dataset yang saya gunakan, terdapat data dengan 5 kolom dan 150 baris, yaitu: sepal_length, sepal_width, petal_length, petal_width, dan species. Kolom-kolom ini memberikan informasi tentang panjang dan lebar sepal serta petal dari bunga iris, serta jenis spesiesnya.</p>
+</section>
+</section>
+<section id="describe-data-mendeskripsikan-data">
+<h2>2. Describe Data (Mendeskripsikan Data)<a class="headerlink" href="#describe-data-mendeskripsikan-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Tugas:</strong> Mengamati secara kasar atau meneliti sifat “permukaan” (surface properties) dari data yang telah diperoleh.</p></li>
+<li><p><strong>Keluaran (Output):</strong> Laporan Deskripsi Data. Laporan ini mendokumentasikan format data, jumlah/kuantitas data (seperti jumlah baris/record dan kolom/field), identitas dari atribut-atribut yang ada, serta karakteristik nyata lainnya. Tahap ini juga mengevaluasi apakah data yang terkumpul telah memenuhi kebutuhan proyek.</p></li>
+</ul>
+<section id="id1">
+<h3>Implementasi menggunakan Script Python<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Pada tahap ini, saya akan menggunakan library numpy dan pandas untuk mendeskripsikan data yang telah saya kumpulkan. Saya akan memeriksa jumlah baris dan kolom, tipe data dari setiap kolom, serta statistik deskriptif dari data numerik pada dataset iris.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.DataFrame&#39;&gt;
+RangeIndex: 150 entries, 0 to 149
+Data columns (total 5 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   sepal_length  150 non-null    float64
+ 1   sepal_width   150 non-null    float64
+ 2   petal_length  150 non-null    float64
+ 3   petal_width   150 non-null    float64
+ 4   species       150 non-null    str    
+dtypes: float64(4), str(1)
+memory usage: 6.0 KB
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;dataset/IRIS.csv&#39;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;int64&#39;</span><span class="p">,</span> <span class="s1">&#39;float64&#39;</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=====================================================&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nama Kolom  &quot;</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;jumlah df  &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;rata-rata   &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;nila minimal &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Q1       &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Q2          &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Q3          &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nilai Max   &quot;</span><span class="p">,</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;kemencengan&quot;</span><span class="p">,</span><span class="s2">&quot;</span><span class="si">{0:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">skew</span><span class="p">(),</span><span class="mi">2</span><span class="p">)))</span>
+        
+        <span class="n">mode</span><span class="o">=</span><span class="n">stats</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nilai modus </span><span class="si">{}</span><span class="s2"> dengan jumlah </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mode</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">mode</span><span class="o">.</span><span class="n">count</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;kemencengan          &quot;</span> <span class="p">,</span><span class="s2">&quot;</span><span class="si">{0:.6f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">skew</span><span class="p">(),</span><span class="mi">6</span><span class="p">)))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Standar Deviasi   &quot;</span><span class="p">,</span><span class="s2">&quot;</span><span class="si">{0:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span><span class="mi">2</span><span class="p">)))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Variansi         &quot;</span><span class="p">,</span><span class="s2">&quot;</span><span class="si">{0:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">var</span><span class="p">(),</span><span class="mi">2</span><span class="p">)))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=====================================================&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=====================================================
+Nama Kolom   sepal_length
+jumlah df   150
+rata-rata    5.843333333333334
+nila minimal  4.3
+Q1        5.1
+Q2           5.8
+Q3           6.4
+Nilai Max    7.9
+kemencengan 0.31
+Nilai modus 5.0 dengan jumlah 10
+kemencengan           0.314911
+Standar Deviasi    0.83
+Variansi          0.69
+=====================================================
+=====================================================
+Nama Kolom   sepal_width
+jumlah df   150
+rata-rata    3.0540000000000003
+nila minimal  2.0
+Q1        2.8
+Q2           3.0
+Q3           3.3
+Nilai Max    4.4
+kemencengan 0.33
+Nilai modus 3.0 dengan jumlah 26
+kemencengan           0.334053
+Standar Deviasi    0.43
+Variansi          0.19
+=====================================================
+=====================================================
+Nama Kolom   petal_length
+jumlah df   150
+rata-rata    3.758666666666666
+nila minimal  1.0
+Q1        1.6
+Q2           4.35
+Q3           5.1
+Nilai Max    6.9
+kemencengan -0.27
+Nilai modus 1.5 dengan jumlah 14
+kemencengan           -0.274464
+Standar Deviasi    1.76
+Variansi          3.11
+=====================================================
+=====================================================
+Nama Kolom   petal_width
+jumlah df   150
+rata-rata    1.1986666666666668
+nila minimal  0.1
+Q1        0.3
+Q2           1.3
+Q3           1.8
+Nilai Max    2.5
+kemencengan -0.10
+Nilai modus 0.2 dengan jumlah 28
+kemencengan           -0.104997
+Standar Deviasi    0.76
+Variansi          0.58
+=====================================================
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h3>Implementasi menggunakan Orange Data Mining<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>Pada Implementasi menggunakan Orange Data Mining, saya menggunakan widget Data Info untuk mendapatkan informasi tentang jumlah baris dan kolom, tipe data dari pada setiap kolom dataset iris, serta widget Column Statistics untuk mendapatkan statistik deskriptif dari data numerik pada dataset iris.</p>
+<p><img alt="image-3.png" src="attachment:image-3.png" /><br>
+<img alt="image.png" src="attachment:image.png" /></p>
+<p><img alt="image-4.png" src="attachment:image-4.png" /><br>
+<img alt="image-2.png" src="attachment:image-2.png" /></p>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -441,6 +670,30 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-initial-data-mengumpulkan-data-awal">1. Collect Initial Data (Mengumpulkan Data Awal)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-menggunakan-script-python">Implementasi Menggunakan Script Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-menggunakan-orange-data-mining">Implementasi Menggunakan Orange Data Mining</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describe-data-mendeskripsikan-data">2. Describe Data (Mendeskripsikan Data)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Implementasi menggunakan Script Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Implementasi menggunakan Orange Data Mining</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
